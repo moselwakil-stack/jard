@@ -203,7 +203,7 @@ function draw(){tabs();prog();
   const det=document.createElement('details');det.className='sec';det.style.setProperty('--hh',Math.round((S.secs.indexOf(sn)*137.5)%360));const k=cur+sn;
   det.open=(k in openState)?openState[k]:!!(qs||flt!='all'||its.some(i=>i.tier==1)&&false);
   if(qs||flt!='all')det.open=true;
-  det.ontoggle=()=>{openState[k]=det.open;if(bulk||qs||flt!='all'||det.open)return;
+  det.ontoggle=()=>{if(!qs&&flt=='all')openState[k]=det.open;if(bulk||qs||flt!='all'||det.open)return;
    const sm=det.querySelector('summary');if(sm.getBoundingClientRect().top<0)setTimeout(()=>sm.scrollIntoView({block:'start'}),30)};
   const done=its.filter(counted).length;
   const g=(t)=>vis.filter(i=>(t==0?i.new&&i.tier<=2:!(i.new&&i.tier<=2)&&i.tier==t)).length;
